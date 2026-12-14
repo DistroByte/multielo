@@ -233,7 +233,7 @@ func TestLeague_AddMatch(t *testing.T) {
 		bob, _ := league.GetPlayer("Bob")
 
 		// Record multiple matches
-		for i := 0; i < 3; i++ {
+		for range 3 {
 			results := []*multielo.MatchResult{
 				{Position: 1, Player: alice},
 				{Position: 2, Player: bob},
@@ -504,7 +504,7 @@ func TestLeague_ThreadSafety(t *testing.T) {
 		const numPlayers = 50
 		done := make(chan bool, numPlayers)
 
-		for i := 0; i < numPlayers; i++ {
+		for i := range numPlayers {
 			go func(id int) {
 				defer func() { done <- true }()
 				league.AddPlayer("Player" + strconv.Itoa(id))
@@ -512,7 +512,7 @@ func TestLeague_ThreadSafety(t *testing.T) {
 		}
 
 		// Wait for all goroutines
-		for i := 0; i < numPlayers; i++ {
+		for range numPlayers {
 			<-done
 		}
 
@@ -535,7 +535,7 @@ func TestLeague_ThreadSafety(t *testing.T) {
 		const numMatches = 20
 		done := make(chan bool, numMatches)
 
-		for i := 0; i < numMatches; i++ {
+		for range numMatches {
 			go func() {
 				defer func() { done <- true }()
 				results := []*multielo.MatchResult{
@@ -547,7 +547,7 @@ func TestLeague_ThreadSafety(t *testing.T) {
 		}
 
 		// Wait for all goroutines
-		for i := 0; i < numMatches; i++ {
+		for range numMatches {
 			<-done
 		}
 
@@ -569,7 +569,7 @@ func TestLeague_GenerateGraph(t *testing.T) {
 		bob, _ := league.GetPlayer("Bob")
 
 		// Add some matches
-		for i := 0; i < 3; i++ {
+		for range 3 {
 			results := []*multielo.MatchResult{
 				{Position: 1, Player: alice},
 				{Position: 2, Player: bob},
@@ -580,7 +580,7 @@ func TestLeague_GenerateGraph(t *testing.T) {
 		// Generate graph
 		filename, err := league.GenerateGraph()
 		assert.NoError(t, err)
-		assert.Equal(t, "output/elo.html", filename)
+		assert.Equal(t, "output/index.html", filename)
 	})
 
 	t.Run("returns_error_with_no_players", func(t *testing.T) {
